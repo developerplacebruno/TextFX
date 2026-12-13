@@ -3,6 +3,8 @@ local TweenService = game:GetService("TweenService")
 
 local SFX = require(script.Parent.SFX)
 
+type Sound = { soundId: string, args: SFX.ARGS }
+
 local connections: { [TextLabel]: RBXScriptConnection } = {}
 local values: { [TextLabel]: number } = {}
 
@@ -17,7 +19,7 @@ function TextFX.Counting(
 		easingStyle: Enum.EasingStyle?,
 		prefix: string?,
 		suffix: string?,
-		soundId: string?,
+		sound: Sound?,
 	}?
 )
 	local duration = 1 / ((args and args.duration) or 0.5) -- multiplication is faster for the CPU
@@ -25,7 +27,7 @@ function TextFX.Counting(
 	local easingStyle = (args and args.easingStyle) or Enum.EasingStyle.Quad
 	local prefix = (args and args.prefix) or ""
 	local suffix = (args and args.suffix) or ""
-	local soundId = (args and args.soundId) or nil
+	local sound = (args and args.sound) or nil
 
 	local elapsed = 0
 	local lastValue = 0
@@ -45,9 +47,9 @@ function TextFX.Counting(
 		values[textLabel] = value
 		textLabel.Text = prefix .. tostring(value) .. suffix
 
-		if soundId and value > lastValue then
+		if sound and value > lastValue then
 			lastValue = value
-			SFX.Play(soundId)
+			SFX.Play(sound.soundId, sound.args)
 		end
 
 		if alpha >= 1 then
@@ -64,13 +66,13 @@ function TextFX.Typewriter(
 		duration: number?,
 		easingDirection: Enum.EasingDirection?,
 		easingStyle: Enum.EasingStyle?,
-		soundId: string?,
+		sound: Sound?,
 	}?
 )
 	local duration = 1 / ((args and args.duration) or 0.5) -- multiplication is faster for the CPU
 	local easingDirection = (args and args.easingDirection) or Enum.EasingDirection.InOut
 	local easingStyle = (args and args.easingStyle) or Enum.EasingStyle.Quad
-	local soundId = (args and args.soundId) or nil
+	local sound = (args and args.sound) or nil
 
 	if connections[textLabel] then
 		connections[textLabel]:Disconnect()
@@ -91,9 +93,9 @@ function TextFX.Typewriter(
 
 		textLabel.Text = string.sub(text, 1, value)
 
-		if soundId and value > lastValue then
+		if sound and value > lastValue then
 			lastValue = value
-			SFX.Play(soundId)
+			SFX.Play(sound.soundId, sound.args)
 		end
 
 		if alpha >= 1 then
