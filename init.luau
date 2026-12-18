@@ -19,6 +19,7 @@ function TextFX.Counting(
 		easingStyle: Enum.EasingStyle?,
 		prefix: string?,
 		suffix: string?,
+		format: ((number) -> string)?,
 		sound: Sound?,
 	}?
 )
@@ -27,6 +28,7 @@ function TextFX.Counting(
 	local easingStyle = (args and args.easingStyle) or Enum.EasingStyle.Quad
 	local prefix = (args and args.prefix) or ""
 	local suffix = (args and args.suffix) or ""
+	local format = (args and args.format) or tostring
 	local sound = (args and args.sound) or nil
 
 	local elapsed = 0
@@ -45,7 +47,7 @@ function TextFX.Counting(
 		local value = math.round(startValue + (number - startValue) * easedAlpha)
 
 		values[textLabel] = value
-		textLabel.Text = prefix .. tostring(value) .. suffix
+		textLabel.Text = prefix .. format(value) .. suffix
 
 		if sound and value > lastValue then
 			lastValue = value
